@@ -29,7 +29,8 @@ function AdvisorPage() {
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/chat",
-      headers: () => (token ? { Authorization: `Bearer ${token}` } : {}),
+      headers: () =>
+        (token ? { Authorization: `Bearer ${token}` } : {}) as Record<string, string>,
     }),
   });
 
